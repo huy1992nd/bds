@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Next.js (site)
+site/.next/
+site/out/
+
+# Build / cache
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# SQLite / local data (optional: remove if you want to track small dev DBs)
+*.sqlite
+
+# Yarn (server)
+server/.yarn/
+
+# IDE
+.idea/
+.vscode/

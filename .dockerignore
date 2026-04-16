@@ -1,0 +1,10 @@
+node_modules
+.git
+*.md
+.env*
+server/data
+server/dist
+server/tsconfig.tsbuildinfo
+*.sqlite
+site/.next
+site/dist

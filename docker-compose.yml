@@ -1,0 +1,41 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    volumes:
+      - server_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3001/api/listings?limit=1', (r) => process.exit(r.statusCode === 200 ? 0 : 1))\" || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  site:
+    build:
+      context: ./site
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - BDS_API_URL=http://server:3001
+      - NEXT_URL=http://localhost:3000
+      - NODE_ENV=production
+      # CopilotKit / AI Portal (set AIPORTAL_API_KEY in .env next to docker-compose)
+      - AIPORTAL_API_KEY=${AIPORTAL_API_KEY:-}
+      - AIPORTAL_BASE_URL=${AIPORTAL_BASE_URL:-https://aiportalapi.stu-platform.live/jpe/v1}
+      - AIPORTAL_MODEL=${AIPORTAL_MODEL:-Gemini-3.1-Pro}
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  server_data:
